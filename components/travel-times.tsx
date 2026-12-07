@@ -46,7 +46,7 @@ export function TravelTimes({ apartment, enabled, onToggle }: { apartment: Apart
           <td>{waiting ? <span role="status">조회 중…</span> : route?.nearby ? <><strong>가까운 거리</strong><small>차량 경로 없음 · 도보 확인</small></> : route?.durationSeconds !== null && route?.durationSeconds !== undefined ? <strong>{durationLabel(route.durationSeconds)}</strong> : <span className="travel-error">조회 실패</span>}{route?.error && <small>{route.error}</small>}{route && <small>{new Date(route.checkedAt).toLocaleTimeString("ko-KR", {timeZone:"Asia/Seoul",hour:"2-digit",minute:"2-digit"})} 조회</small>}</td>
           <td>{route?.distanceMeters === null || route?.distanceMeters === undefined ? "—" : `${(route.distanceMeters / 1000).toFixed(1)}km`}</td><td>{link && <a className="outline-button" href={link} target="_blank" rel="noreferrer">{route?.nearby ? "도보 경로 보기" : "지도 보기"} <ExternalLink size={12}/></a>}</td></tr>;
       })}</tbody></table></div>
-      <p className="travel-footnote">{data?.provider ? `${data.provider} · ` : ""}조회 시점의 예상 시간이며 교통상황·진입로에 따라 달라집니다. 네이버가 출발·도착 지점을 같은 위치로 판정하면 가까운 거리로 안내하며 도보 경로를 연결합니다. 지점명·주소·지도 위치는 네이버 검색·플레이스 기준입니다(서울 2026-10-19, 경기·인천·충청권 2026-11-17 확인).</p>
+      <p className="travel-footnote">{data?.provider ? `${data.provider} · ` : ""}조회 시점의 예상 시간이며 교통상황·진입로에 따라 달라집니다. 네이버가 출발·도착 지점을 같은 위치로 판정하면 가까운 거리로 안내하며 도보 경로를 연결합니다. 기존 지점 정보는 네이버 검색·플레이스 기준입니다(서울 2026-10-19, 경기·인천·충청권 2026-11-17 확인). 강동점은 등록된 주소와 대우한강베네시티 건물 위치로 조회합니다(2026-12-07 확인).</p>
     </>}
   </section>;
 }
