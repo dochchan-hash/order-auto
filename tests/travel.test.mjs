@@ -57,7 +57,7 @@ test('successful driving requests deduplicate and cache actual fetch time; failu
   const failed=await drivingTime(branch,{lat:37.4,lng:127.2},async()=>new Response('<html>error</html>',{status:503}));
   assert.equal(failed.durationSeconds,null); assert.equal(failed.distanceMeters,null); assert.match(failed.error,/가져오지/);
 });
-test('12 unique branches include Gangdong Design Lounge and exclude Cheongju',()=>{
+test('12 unique branches include Magok and Gangdong, excluding Incheon Cheongna and Cheongju',()=>{
   assert.equal(lemonBranches.length,12);
   assert.equal(new Set(lemonBranches.map(b=>b.id)).size,12);
   assert.equal(new Set(lemonBranches.map(b=>b.sourceUrl)).size,12);
@@ -65,18 +65,21 @@ test('12 unique branches include Gangdong Design Lounge and exclude Cheongju',()
     assert.ok(branch.coordinates.lat>36&&branch.coordinates.lat<38);
     assert.ok(branch.coordinates.lng>126&&branch.coordinates.lng<128);
     assert.match(branch.sourceUrl,/^https:\/\/(map\.naver\.com\/p\/entry\/place\/\d+|cafe\.naver\.com\/[a-z0-9]+\/\d+)$/);
-    assert.match(branch.address,/^(서울특별시|경기도|인천광역시|충청남도|대전광역시)\s/);
+    assert.match(branch.address,/^(서울특별시|경기도|충청남도|대전광역시)\s/);
   }
   const eunpyeong=lemonBranches.find(b=>b.id==='eunpyeong');
   assert.ok(eunpyeong);
   assert.match(eunpyeong.sourceUrl,/2063583149$/);
   assert.match(eunpyeong.address,/은평구 통일로 1010/);
-  assert.equal(lemonBranches.some(b=>b.id==='cheongju'||b.name.includes('청주')),false);
+  assert.equal(lemonBranches.some(b=>['incheon','cheongju'].includes(b.id)||/인천청라|청주/.test(b.name)),false);
   const gangdong=lemonBranches.find(b=>b.id==='gangdong');
   assert.equal(gangdong?.name,'강동점(디자인라운지)');
   assert.match(gangdong.address,/천호동 425-5.*1층.*1013호/);
   assert.equal(gangdong.sourceUrl,'https://cafe.naver.com/fmbsno1/18443');
-  for(const [id,placeId,city] of [['incheon','1920592177','인천광역시'],['cheonan','1514794137','천안시'],['daejeon','1629796881','대전광역시']]) {
+  const magok=lemonBranches.find(b=>b.id==='magok');
+  assert.equal(magok?.name,'마곡점');
+  assert.match(magok.address,/마곡중앙4로 10.*A동 407, 408호/);
+  for(const [id,placeId,city] of [['magok','2098128995','강서구'],['cheonan','1514794137','천안시'],['daejeon','1629796881','대전광역시']]) {
     const branch=lemonBranches.find(b=>b.id===id);
     assert.ok(branch?.address.includes(city));
     assert.equal(branch.sourceUrl,`https://map.naver.com/p/entry/place/${placeId}`);
